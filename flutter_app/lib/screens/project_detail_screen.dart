@@ -1,3 +1,5 @@
+import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:solar_icons/solar_icons.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
@@ -772,7 +774,7 @@ class _ProjectDetailScreenState extends State<ProjectDetailScreen>
                         fontWeight: FontWeight.w800, fontSize: 17),
                   ),
                   IconButton(
-                    icon: const Icon(Icons.close_rounded),
+                    icon: const Icon(PhosphorIconsRegular.x),
                     onPressed: () => Navigator.of(ctx).pop(),
                   ),
                 ],
@@ -858,7 +860,7 @@ class _ProjectDetailScreenState extends State<ProjectDetailScreen>
                               overflow: TextOverflow.ellipsis,
                             )
                           : null,
-                      trailing: const Icon(Icons.open_in_new_rounded,
+                      trailing: const Icon(SolarIconsOutline.squareArrowRightUp,
                           size: 16, color: AppColors.accent),
                       onTap: () {
                         Navigator.of(ctx).pop();
@@ -886,7 +888,7 @@ class _ProjectDetailScreenState extends State<ProjectDetailScreen>
                         Navigator.of(ctx).pop();
                         _openEditTransaction(tx);
                       },
-                      icon: const Icon(Icons.edit_outlined, size: 18),
+                      icon: const Icon(SolarIconsOutline.pen, size: 18),
                       label: Text(tr('edit'),
                           style: const TextStyle(fontWeight: FontWeight.w800)),
                     ),
@@ -927,7 +929,7 @@ class _ProjectDetailScreenState extends State<ProjectDetailScreen>
                           _deleteTransaction(tx);
                         }
                       },
-                      icon: const Icon(Icons.delete_outline_rounded,
+                      icon: const Icon(SolarIconsOutline.trashBinMinimalistic,
                           size: 18, color: Colors.white),
                       label: Text(tr('delete'),
                           style: const TextStyle(
@@ -1093,7 +1095,7 @@ class _ProjectDetailScreenState extends State<ProjectDetailScreen>
                   ),
                   child: Row(
                     children: [
-                      const Icon(Icons.insert_drive_file_outlined,
+                      const Icon(SolarIconsOutline.file,
                           size: 18, color: AppColors.accent),
                       const SizedBox(width: 8),
                       Expanded(
@@ -1232,7 +1234,7 @@ class _ProjectDetailScreenState extends State<ProjectDetailScreen>
                   ),
                   child: Row(
                     children: [
-                      const Icon(Icons.image_outlined,
+                      const Icon(SolarIconsOutline.gallery,
                           size: 18, color: AppColors.accent),
                       const SizedBox(width: 8),
                       Expanded(
@@ -1407,7 +1409,7 @@ class _ProjectDetailScreenState extends State<ProjectDetailScreen>
               ),
               actions: [
                 IconButton(
-                  icon: const Icon(Icons.open_in_new_rounded,
+                  icon: const Icon(SolarIconsOutline.squareArrowRightUp,
                       color: Colors.white, size: 20),
                   tooltip: tr('open_external'),
                   onPressed: () async {
@@ -1505,7 +1507,7 @@ class _ProjectDetailScreenState extends State<ProjectDetailScreen>
           appBar: AppBar(
             backgroundColor: AppColors.bg,
             leading: IconButton(
-              icon: const Icon(Icons.arrow_back),
+              icon: const Icon(SolarIconsOutline.arrowLeft),
               onPressed: () => Navigator.of(context).pop(_hasChanged),
             ),
             title: Text(project.nomi,
@@ -1521,7 +1523,7 @@ class _ProjectDetailScreenState extends State<ProjectDetailScreen>
                             child: CircularProgressIndicator(strokeWidth: 2)))),
               if (_project.isOwner) ...[
                 IconButton(
-                  icon: const Icon(Icons.edit_outlined, size: 20),
+                  icon: const Icon(SolarIconsOutline.pen, size: 20),
                   tooltip: tr('edit'),
                   onPressed: () async {
                     await _openEditProject();
@@ -1648,7 +1650,7 @@ class _ProjectDetailScreenState extends State<ProjectDetailScreen>
                           Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              Icon(Icons.swap_horiz_rounded,
+                              Icon(SolarIconsOutline.transferHorizontal,
                                   size: 14,
                                   color: AppColors.muted.withOpacity(0.7)),
                               const SizedBox(width: 4),
@@ -1730,7 +1732,7 @@ class _ProjectDetailScreenState extends State<ProjectDetailScreen>
                               shape: BoxShape.circle,
                             ),
                             child: const Icon(
-                              Icons.arrow_downward_rounded,
+                              SolarIconsOutline.arrowDown,
                               size: 13,
                               color: AppColors.green,
                             ),
@@ -1794,7 +1796,7 @@ class _ProjectDetailScreenState extends State<ProjectDetailScreen>
                               shape: BoxShape.circle,
                             ),
                             child: const Icon(
-                              Icons.arrow_upward_rounded,
+                              SolarIconsOutline.arrowUp,
                               size: 13,
                               color: AppColors.red,
                             ),
@@ -1858,7 +1860,7 @@ class _ProjectDetailScreenState extends State<ProjectDetailScreen>
                               shape: BoxShape.circle,
                             ),
                             child: Icon(
-                              Icons.account_balance_wallet_rounded,
+                              SolarIconsBold.wallet,
                               size: 13,
                               color: balColor,
                             ),
@@ -1901,7 +1903,7 @@ class _ProjectDetailScreenState extends State<ProjectDetailScreen>
               _buildActionButton(
                 title: tr('income'),
                 subtitle: tr('add'),
-                icon: Icons.arrow_downward_rounded,
+                icon: SolarIconsOutline.arrowDown,
                 color: AppColors.accent,
                 onPressed: () => _openAddTransaction(isIncome: true),
               ),
@@ -1909,7 +1911,7 @@ class _ProjectDetailScreenState extends State<ProjectDetailScreen>
               _buildActionButton(
                 title: tr('expense'),
                 subtitle: tr('add'),
-                icon: Icons.arrow_upward_rounded,
+                icon: SolarIconsOutline.arrowUp,
                 color: AppColors.green,
                 onPressed: () => _openAddTransaction(isIncome: false),
               ),
@@ -1920,7 +1922,7 @@ class _ProjectDetailScreenState extends State<ProjectDetailScreen>
               _buildActionButton(
                 title: tr('income'),
                 subtitle: tr('add'),
-                icon: Icons.arrow_downward_rounded,
+                icon: SolarIconsOutline.arrowDown,
                 color: AppColors.accent,
                 onPressed: () => _openAddTransaction(isIncome: true),
               ),
@@ -1928,7 +1930,7 @@ class _ProjectDetailScreenState extends State<ProjectDetailScreen>
               _buildActionButton(
                 title: tr('expense'),
                 subtitle: tr('add'),
-                icon: Icons.arrow_upward_rounded,
+                icon: SolarIconsOutline.arrowUp,
                 color: AppColors.red,
                 onPressed: () => _openAddTransaction(isIncome: false),
               ),
@@ -2034,21 +2036,21 @@ class _ProjectDetailScreenState extends State<ProjectDetailScreen>
               border: Border.all(color: AppColors.border)),
           child: Column(children: [
             _InfoRow(
-                icon: Icons.calendar_today_rounded,
+                icon: SolarIconsOutline.calendarMinimalistic,
                 label: tr('start_date'),
                 trailing: Text(startFmt,
                     style: const TextStyle(
                         fontSize: 13, fontWeight: FontWeight.w700))),
             const Divider(color: AppColors.border, height: 1, indent: 48),
             _InfoRow(
-                icon: Icons.event_rounded,
+                icon: SolarIconsBold.calendarMark,
                 label: tr('completed'),
                 trailing: Text(endFmt,
                     style: const TextStyle(
                         fontSize: 13, fontWeight: FontWeight.w700))),
             const Divider(color: AppColors.border, height: 1, indent: 48),
             _InfoRow(
-                icon: Icons.people_outline_rounded,
+                icon: SolarIconsOutline.usersGroupRounded,
                 label: tr('total_workers'),
                 trailing: Text('${_members.length}',
                     style: const TextStyle(
@@ -2093,7 +2095,7 @@ class _ProjectDetailScreenState extends State<ProjectDetailScreen>
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(
-              Icons.tune_rounded,
+              SolarIconsOutline.tuning,
               size: 16,
               color: active ? AppColors.accent : AppColors.text2,
             ),
@@ -2108,7 +2110,7 @@ class _ProjectDetailScreenState extends State<ProjectDetailScreen>
             ),
             const SizedBox(width: 4),
             Icon(
-              Icons.arrow_drop_down_rounded,
+              SolarIconsBold.altArrowDown,
               size: 18,
               color: active ? AppColors.accent : AppColors.muted,
             ),
@@ -2121,7 +2123,7 @@ class _ProjectDetailScreenState extends State<ProjectDetailScreen>
           child: Row(
             children: [
               Icon(
-                Icons.access_time_filled_rounded,
+                SolarIconsBold.clockCircle,
                 size: 18,
                 color:
                     _sortMode == 'newest' ? AppColors.accent : AppColors.muted,
@@ -2145,7 +2147,7 @@ class _ProjectDetailScreenState extends State<ProjectDetailScreen>
           child: Row(
             children: [
               Icon(
-                Icons.history_rounded,
+                SolarIconsOutline.history,
                 size: 18,
                 color:
                     _sortMode == 'oldest' ? AppColors.accent : AppColors.muted,
@@ -2169,7 +2171,7 @@ class _ProjectDetailScreenState extends State<ProjectDetailScreen>
           child: Row(
             children: [
               Icon(
-                Icons.arrow_upward_rounded,
+                SolarIconsOutline.arrowUp,
                 size: 18,
                 color: _sortMode == 'highest_price'
                     ? AppColors.accent
@@ -2196,7 +2198,7 @@ class _ProjectDetailScreenState extends State<ProjectDetailScreen>
           child: Row(
             children: [
               Icon(
-                Icons.arrow_downward_rounded,
+                SolarIconsOutline.arrowDown,
                 size: 18,
                 color: _sortMode == 'lowest_price'
                     ? AppColors.accent
@@ -2284,7 +2286,7 @@ class _ProjectDetailScreenState extends State<ProjectDetailScreen>
             child: Row(
               children: [
                 Icon(
-                  Icons.calendar_month_outlined,
+                  SolarIconsOutline.calendar,
                   size: 20,
                   color:
                       _dateRange != null ? AppColors.accent : AppColors.text2,
@@ -2313,7 +2315,7 @@ class _ProjectDetailScreenState extends State<ProjectDetailScreen>
                       setState(() => _dateRange = null);
                     },
                     child: const Icon(
-                      Icons.close_rounded,
+                      PhosphorIconsRegular.x,
                       size: 18,
                       color: AppColors.accent,
                     ),
@@ -2399,7 +2401,7 @@ class _ProjectDetailScreenState extends State<ProjectDetailScreen>
                       alignment: Alignment.centerRight,
                       padding: const EdgeInsets.only(right: 16),
                       color: AppColors.red,
-                      child: const Icon(Icons.delete_outline_rounded,
+                      child: const Icon(SolarIconsOutline.trashBinMinimalistic,
                           color: Colors.white),
                     ),
                     confirmDismiss: (_) => showDialog<bool>(
@@ -2440,8 +2442,8 @@ class _ProjectDetailScreenState extends State<ProjectDetailScreen>
                                 borderRadius: BorderRadius.circular(10)),
                             child: Icon(
                                 isIncome
-                                    ? Icons.arrow_downward_rounded
-                                    : Icons.arrow_upward_rounded,
+                                    ? SolarIconsOutline.arrowDown
+                                    : SolarIconsOutline.arrowUp,
                                 size: 18,
                                 color: color),
                           ),
@@ -2473,7 +2475,7 @@ class _ProjectDetailScreenState extends State<ProjectDetailScreen>
                                       Row(
                                         mainAxisSize: MainAxisSize.min,
                                         children: [
-                                          const Icon(Icons.attach_file_rounded,
+                                          const Icon(SolarIconsOutline.paperclip,
                                               size: 13,
                                               color: AppColors.accent),
                                           const SizedBox(width: 2),
@@ -2515,7 +2517,7 @@ class _ProjectDetailScreenState extends State<ProjectDetailScreen>
           alignment: Alignment.centerRight,
           child: TextButton.icon(
             onPressed: _openAddMember,
-            icon: const Icon(Icons.person_add_outlined, size: 16),
+            icon: const Icon(SolarIconsOutline.userPlus, size: 16),
             label: Text(tr('add_worker'), style: const TextStyle(fontSize: 12)),
             style: TextButton.styleFrom(foregroundColor: AppColors.accent),
           ),
@@ -2601,7 +2603,7 @@ class _ProjectDetailScreenState extends State<ProjectDetailScreen>
                                   ),
                                 ]),
                             const SizedBox(width: 6),
-                            const Icon(Icons.chevron_right_rounded,
+                            const Icon(SolarIconsOutline.altArrowRight,
                                 size: 18, color: AppColors.muted),
                           ]),
                         ),
@@ -2626,7 +2628,7 @@ class _ProjectDetailScreenState extends State<ProjectDetailScreen>
                             child: Row(
                               children: [
                                 Icon(
-                                  Icons.visibility_outlined,
+                                  SolarIconsOutline.eye,
                                   size: 16,
                                   color: m.canViewOwnerTransactions
                                       ? AppColors.accent
@@ -2690,7 +2692,7 @@ class _ProjectDetailScreenState extends State<ProjectDetailScreen>
           children: [
             TextButton.icon(
               onPressed: _uploadImageFromGallery,
-              icon: const Icon(Icons.add_a_photo_outlined, size: 16),
+              icon: const Icon(SolarIconsOutline.cameraAdd, size: 16),
               label: Text(tr('upload_image'),
                   style: const TextStyle(fontSize: 12)),
               style: TextButton.styleFrom(foregroundColor: AppColors.accent),
@@ -2698,7 +2700,7 @@ class _ProjectDetailScreenState extends State<ProjectDetailScreen>
             const SizedBox(width: 4),
             TextButton.icon(
               onPressed: _uploadFile,
-              icon: const Icon(Icons.upload_file_outlined, size: 16),
+              icon: const Icon(SolarIconsOutline.fileSend, size: 16),
               label:
                   Text(tr('upload_file'), style: const TextStyle(fontSize: 12)),
               style: TextButton.styleFrom(foregroundColor: AppColors.accent),
@@ -2714,7 +2716,7 @@ class _ProjectDetailScreenState extends State<ProjectDetailScreen>
                     child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                        const Icon(Icons.folder_open_rounded,
+                        const Icon(SolarIconsOutline.folderOpen,
                             size: 44, color: AppColors.muted),
                         const SizedBox(height: 10),
                         Text(tr('no_files'),
@@ -2726,7 +2728,7 @@ class _ProjectDetailScreenState extends State<ProjectDetailScreen>
                           children: [
                             OutlinedButton.icon(
                               onPressed: _uploadImageFromGallery,
-                              icon: const Icon(Icons.add_a_photo_rounded,
+                              icon: const Icon(SolarIconsBold.cameraAdd,
                                   size: 18),
                               label: Text(tr('upload_image')),
                               style: OutlinedButton.styleFrom(
@@ -2741,7 +2743,7 @@ class _ProjectDetailScreenState extends State<ProjectDetailScreen>
                             const SizedBox(width: 10),
                             ElevatedButton.icon(
                               onPressed: _uploadFile,
-                              icon: const Icon(Icons.upload_file_rounded,
+                              icon: const Icon(SolarIconsOutline.fileSend,
                                   size: 18),
                               label: Text(tr('upload_file')),
                               style: ElevatedButton.styleFrom(
@@ -2771,7 +2773,7 @@ class _ProjectDetailScreenState extends State<ProjectDetailScreen>
                           alignment: Alignment.centerRight,
                           padding: const EdgeInsets.only(right: 16),
                           color: AppColors.red,
-                          child: const Icon(Icons.delete_outline_rounded,
+                          child: const Icon(SolarIconsOutline.trashBinMinimalistic,
                               color: Colors.white),
                         ),
                         confirmDismiss: (_) => showDialog<bool>(
@@ -2848,12 +2850,12 @@ class _ProjectDetailScreenState extends State<ProjectDetailScreen>
                                     ),
                                   ])),
                               IconButton(
-                                icon: const Icon(Icons.delete_outline_rounded,
+                                icon: const Icon(SolarIconsOutline.trashBinMinimalistic,
                                     size: 20, color: AppColors.red),
                                 tooltip: tr('delete'),
                                 onPressed: () => _confirmAndDeleteFile(f),
                               ),
-                              const Icon(Icons.open_in_new_rounded,
+                              const Icon(SolarIconsOutline.squareArrowRightUp,
                                   size: 16, color: AppColors.muted),
                             ]),
                           ),
@@ -2866,10 +2868,10 @@ class _ProjectDetailScreenState extends State<ProjectDetailScreen>
   }
 
   IconData _fileIcon(ProjectFile f) {
-    if (f.isImage) return Icons.image_outlined;
-    if (f.isPdf) return Icons.picture_as_pdf_outlined;
-    if (f.isExcel) return Icons.table_chart_outlined;
-    return Icons.insert_drive_file_outlined;
+    if (f.isImage) return SolarIconsOutline.gallery;
+    if (f.isPdf) return SolarIconsOutline.documentText;
+    if (f.isExcel) return SolarIconsOutline.billList;
+    return SolarIconsOutline.file;
   }
 
   Color _fileColor(ProjectFile f) {

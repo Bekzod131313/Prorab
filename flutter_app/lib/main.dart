@@ -1,11 +1,10 @@
+import 'package:solar_icons/solar_icons.dart';
 import 'dart:async';
-import 'dart:io';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:intl/date_symbol_data_local.dart';
-import 'package:package_info_plus/package_info_plus.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'firebase_options.dart';
@@ -19,7 +18,8 @@ import 'screens/auth_screen.dart';
 import 'screens/root_shell.dart';
 import 'screens/profile_setup_screen.dart';
 import 'screens/pin_lock_screen.dart';
-import 'screens/force_update_screen.dart';
+import 'services/app_update_service.dart';
+import 'widgets/app_update_gate.dart';
 import 'utils/haptics.dart';
 
 const supabaseUrl = 'https://djreovvpojsiccndlgzu.supabase.co';
@@ -29,68 +29,7 @@ const supabaseAnonKey =
 late final SupabaseClient supabase;
 final navigatorKey = GlobalKey<NavigatorState>();
 
-bool _isVersionOlder(String current, String required) {
-  final currentParts = current.split('.').map((e) => int.tryParse(e) ?? 0).toList();
-  final requiredParts = required.split('.').map((e) => int.tryParse(e) ?? 0).toList();
-  final maxLen = currentParts.length > requiredParts.length ? currentParts.length : requiredParts.length;
-  for (var i = 0; i < maxLen; i++) {
-    final cur = i < currentParts.length ? currentParts[i] : 0;
-    final req = i < requiredParts.length ? requiredParts[i] : 0;
-    if (cur < req) return true;
-    if (cur > req) return false;
-  }
-  return false;
-}
-
 Future<Widget> _determineInitialScreen() async {
-  // 1. Force update check
-  try {
-    final res = await supabase
-        .from('app_versions')
-        .select()
-        .order('created_at', ascending: false)
-        .limit(1)
-        .maybeSingle()
-        .timeout(const Duration(seconds: 2));
-
-    if (res != null) {
-      final packageInfo = await PackageInfo.fromPlatform();
-      final currentVersion = packageInfo.version;
-      final currentBuild = int.tryParse(packageInfo.buildNumber) ?? 0;
-
-      String requiredVersion = '1.0.0';
-      int requiredBuild = 1;
-      String updateUrl = 'https://google.com';
-
-      if (Platform.isIOS) {
-        requiredVersion = res['appstore_version']?.toString() ?? '1.0.0';
-        requiredBuild = (res['appstore_build_number'] as num?)?.toInt() ?? 1;
-        updateUrl = res['appstore_url']?.toString() ?? 'https://apps.apple.com';
-      } else if (Platform.isAndroid) {
-        requiredVersion = res['playmarket_version']?.toString() ?? '1.0.0';
-        requiredBuild = (res['playmarket_build_number'] as num?)?.toInt() ?? 1;
-        updateUrl = res['playmarket_url']?.toString() ?? 'https://play.google.com';
-      }
-
-      bool needsUpdate = false;
-      if (_isVersionOlder(currentVersion, requiredVersion)) {
-        needsUpdate = true;
-      } else if (currentVersion == requiredVersion && currentBuild < requiredBuild) {
-        needsUpdate = true;
-      }
-
-      if (needsUpdate) {
-        return ForceUpdateScreen(
-          currentVersion: currentVersion,
-          currentBuild: currentBuild,
-          requiredVersion: requiredVersion,
-          requiredBuild: requiredBuild,
-          updateUrl: updateUrl,
-        );
-      }
-    }
-  } catch (_) {}
-
   // 2. Auth Session Check
   final session = supabase.auth.currentSession;
   if (session == null) {
@@ -142,14 +81,17 @@ Future<void> main() async {
   await CurrencyService().init();
   unawaited(NotificationService.initialize());
 
+  final updateStatus = await AppUpdateService.instance.check();
   final initialScreen = await _determineInitialScreen();
 
-  runApp(MoliyaApp(initialScreen: initialScreen));
+  runApp(MoliyaApp(initialScreen: initialScreen, updateStatus: updateStatus));
 }
 
 class MoliyaApp extends StatelessWidget {
   final Widget initialScreen;
-  const MoliyaApp({super.key, required this.initialScreen});
+  final AppUpdateStatus updateStatus;
+  const MoliyaApp(
+      {super.key, required this.initialScreen, required this.updateStatus});
 
   @override
   Widget build(BuildContext context) {
@@ -159,6 +101,7 @@ class MoliyaApp extends StatelessWidget {
         valueListenable: CurrencyService().displayCurrencyNotifier,
         builder: (_, __, ___) => MaterialApp(
           navigatorKey: navigatorKey,
+          navigatorObservers: [appRouteObserver],
           title: 'Risq',
           debugShowCheckedModeBanner: false,
           theme: AppTheme.light,
@@ -179,40 +122,43 @@ class MoliyaApp extends StatelessWidget {
             final bottomInset = MediaQuery.of(context).viewInsets.bottom;
             final isKeyboardVisible = bottomInset > 80;
 
-            return Stack(
-              children: [
-                child ?? const SizedBox(),
-                if (isKeyboardVisible)
-                  Positioned(
-                    right: 16,
-                    bottom: bottomInset + 12,
-                    child: Material(
-                      color: Colors.transparent,
-                      elevation: 6,
-                      shape: const CircleBorder(),
-                      clipBehavior: Clip.antiAlias,
-                      child: InkWell(
-                        onTap: () {
-                          AppHaptics.light();
-                          FocusManager.instance.primaryFocus?.unfocus();
-                        },
-                        child: Container(
-                          width: 44,
-                          height: 44,
-                          decoration: const BoxDecoration(
-                            color: AppColors.accent,
-                            shape: BoxShape.circle,
-                          ),
-                          child: const Icon(
-                            Icons.keyboard_hide_rounded,
-                            color: Colors.white,
-                            size: 22,
+            return AppUpdateGate(
+              initialStatus: updateStatus,
+              child: Stack(
+                children: [
+                  child ?? const SizedBox(),
+                  if (isKeyboardVisible)
+                    Positioned(
+                      right: 16,
+                      bottom: bottomInset + 12,
+                      child: Material(
+                        color: Colors.transparent,
+                        elevation: 6,
+                        shape: const CircleBorder(),
+                        clipBehavior: Clip.antiAlias,
+                        child: InkWell(
+                          onTap: () {
+                            AppHaptics.light();
+                            FocusManager.instance.primaryFocus?.unfocus();
+                          },
+                          child: Container(
+                            width: 44,
+                            height: 44,
+                            decoration: const BoxDecoration(
+                              color: AppColors.accent,
+                              shape: BoxShape.circle,
+                            ),
+                            child: const Icon(
+                              SolarIconsOutline.keyboard,
+                              color: Colors.white,
+                              size: 22,
+                            ),
                           ),
                         ),
                       ),
                     ),
-                  ),
-              ],
+                ],
+              ),
             );
           },
         ),

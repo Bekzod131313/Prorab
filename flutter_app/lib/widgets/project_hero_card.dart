@@ -1,3 +1,4 @@
+import 'package:solar_icons/solar_icons.dart';
 import 'package:flutter/material.dart';
 import '../l10n/strings.dart';
 import '../models/member.dart';
@@ -69,7 +70,7 @@ class ProjectHeroCard extends StatelessWidget {
                   ),
                   child: const Center(
                     child: Icon(
-                      Icons.add_photo_alternate_outlined,
+                      SolarIconsOutline.galleryAdd,
                       color: Colors.white38,
                       size: 48,
                     ),
@@ -179,7 +180,7 @@ class ProjectHeroCard extends StatelessWidget {
                                     shape: BoxShape.circle,
                                     border: Border.all(color: Colors.white, width: 1.5),
                                   ),
-                                  child: const Icon(Icons.person, size: 11, color: Colors.white),
+                                  child: const Icon(SolarIconsBold.user, size: 11, color: Colors.white),
                                 ),
                               ),
                             ),
@@ -193,7 +194,7 @@ class ProjectHeroCard extends StatelessWidget {
                           style: const TextStyle(fontSize: 11, color: Colors.white70, fontWeight: FontWeight.w600),
                         ),
                       const Spacer(),
-                      const Icon(Icons.access_time_rounded, size: 12, color: Colors.white70),
+                      const Icon(SolarIconsOutline.clockCircle, size: 12, color: Colors.white70),
                       const SizedBox(width: 4),
                       Text(
                         left == 0

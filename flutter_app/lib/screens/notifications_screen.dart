@@ -1,3 +1,4 @@
+import 'package:solar_icons/solar_icons.dart';
 import 'package:flutter/material.dart';
 import '../l10n/strings.dart';
 import '../main.dart';
@@ -98,7 +99,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
         actions: [
           if (currentTabUnread > 0)
             IconButton(
-              icon: const Icon(Icons.done_all_rounded, color: AppColors.accent),
+              icon: const Icon(SolarIconsOutline.checklistMinimalistic, color: AppColors.accent),
               onPressed: _markAllAsRead,
               tooltip: tr('mark_all_read'),
             ),
@@ -143,7 +144,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                               alignment: Alignment.centerRight,
                               padding: const EdgeInsets.only(right: 20),
                               decoration: BoxDecoration(color: AppColors.red, borderRadius: BorderRadius.circular(16)),
-                              child: const Icon(Icons.delete_outline_rounded, color: Colors.white),
+                              child: const Icon(SolarIconsOutline.trashBinMinimalistic, color: Colors.white),
                             ),
                             onDismissed: (_) => _deleteNotif(id),
                             child: Container(
@@ -163,7 +164,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                                       shape: BoxShape.circle,
                                     ),
                                     child: Icon(
-                                      isRead ? Icons.notifications_none_rounded : Icons.notifications_active_rounded,
+                                      isRead ? SolarIconsOutline.bell : SolarIconsBold.bellBing,
                                       size: 18,
                                       color: isRead ? AppColors.muted : AppColors.accent,
                                     ),
@@ -302,7 +303,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
           Container(
             width: 72, height: 72,
             decoration: BoxDecoration(color: AppColors.card, shape: BoxShape.circle, border: Border.all(color: AppColors.border)),
-            child: const Icon(Icons.notifications_off_outlined, size: 28, color: AppColors.muted),
+            child: const Icon(SolarIconsOutline.bellOff, size: 28, color: AppColors.muted),
           ),
           const SizedBox(height: 16),
           ValueListenableBuilder<String>(

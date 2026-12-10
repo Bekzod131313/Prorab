@@ -1,3 +1,5 @@
+import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:solar_icons/solar_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
@@ -48,7 +50,7 @@ class TaskRow extends StatelessWidget {
                 color: done ? const Color(0xFF22C55E) : Colors.transparent,
                 border: Border.all(color: done ? const Color(0xFF22C55E) : AppColors.border, width: 2),
               ),
-              child: done ? const Icon(Icons.check, size: 14, color: Colors.white) : null,
+              child: done ? const Icon(PhosphorIconsRegular.check, size: 14, color: Colors.white) : null,
             ),
             const SizedBox(width: 12),
             Expanded(
@@ -116,7 +118,7 @@ class TaskRow extends StatelessWidget {
           borderRadius: BorderRadius.circular(14),
         ),
         child: onComplete != null
-            ? const Icon(Icons.check_circle_outline_rounded, color: Colors.white, size: 24)
+            ? const Icon(SolarIconsOutline.checkCircle, color: Colors.white, size: 24)
             : null,
       ),
       secondaryBackground: onDelete != null
@@ -128,7 +130,7 @@ class TaskRow extends StatelessWidget {
                 color: const Color(0xFFEF4444).withOpacity(0.85),
                 borderRadius: BorderRadius.circular(14),
               ),
-              child: const Icon(Icons.delete_outline_rounded, color: Colors.white, size: 24),
+              child: const Icon(SolarIconsOutline.trashBinMinimalistic, color: Colors.white, size: 24),
             )
           : null,
       child: tile,

@@ -1,3 +1,4 @@
+import 'package:solar_icons/solar_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
@@ -77,7 +78,7 @@ class TransactionRow extends StatelessWidget {
               borderRadius: BorderRadius.circular(12),
             ),
             child: Icon(
-              isIn ? Icons.south_west_rounded : Icons.north_east_rounded,
+              isIn ? SolarIconsOutline.arrowLeftDown : SolarIconsOutline.arrowRightUp,
               color: isIn ? const Color(0xFF16A34A) : const Color(0xFFEF4444),
               size: 20,
             ),
@@ -122,7 +123,7 @@ class TransactionRow extends StatelessWidget {
           color: const Color(0xFFEF4444).withOpacity(0.85),
           borderRadius: BorderRadius.circular(14),
         ),
-        child: const Icon(Icons.delete_outline_rounded, color: Colors.white, size: 24),
+        child: const Icon(SolarIconsOutline.trashBinMinimalistic, color: Colors.white, size: 24),
       ),
       child: tile,
     );

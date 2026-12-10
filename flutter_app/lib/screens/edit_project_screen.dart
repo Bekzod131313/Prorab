@@ -1,3 +1,4 @@
+import 'package:solar_icons/solar_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
@@ -134,7 +135,7 @@ class _EditProjectScreenState extends State<EditProjectScreen> {
             elevation: 0,
             surfaceTintColor: Colors.transparent,
             leading: IconButton(
-              icon: const Icon(Icons.arrow_back, color: AppColors.text),
+              icon: const Icon(SolarIconsOutline.arrowLeft, color: AppColors.text),
               onPressed: () => Navigator.of(context).pop(),
             ),
             title: Text(
@@ -154,7 +155,7 @@ class _EditProjectScreenState extends State<EditProjectScreen> {
                         height: 18,
                         child: CircularProgressIndicator(strokeWidth: 2),
                       )
-                    : const Icon(Icons.camera_alt_outlined, color: AppColors.accent),
+                    : const Icon(SolarIconsOutline.camera, color: AppColors.accent),
                 tooltip: tr('upload_photo'),
                 onPressed: _uploadingImage ? null : _pickAndUploadImage,
               ),
@@ -200,7 +201,7 @@ class _EditProjectScreenState extends State<EditProjectScreen> {
                           decoration: InputDecoration(
                             labelText: tr('start_date'),
                             prefixIcon: const Icon(
-                              Icons.calendar_today_rounded,
+                              SolarIconsOutline.calendarMinimalistic,
                               size: 18,
                             ),
                           ),
@@ -217,7 +218,7 @@ class _EditProjectScreenState extends State<EditProjectScreen> {
                         decoration: InputDecoration(
                           labelText: tr('duration_days'),
                           prefixIcon: const Icon(
-                            Icons.timer_outlined,
+                            SolarIconsOutline.stopwatch,
                             size: 18,
                           ),
                         ),
@@ -228,7 +229,7 @@ class _EditProjectScreenState extends State<EditProjectScreen> {
                         decoration: InputDecoration(
                           labelText: tr('location'),
                           prefixIcon: const Icon(
-                            Icons.location_on_outlined,
+                            SolarIconsOutline.mapPoint,
                             size: 18,
                           ),
                         ),
@@ -239,7 +240,7 @@ class _EditProjectScreenState extends State<EditProjectScreen> {
                         decoration: InputDecoration(
                           labelText: tr('client'),
                           prefixIcon: const Icon(
-                            Icons.person_outline_rounded,
+                            SolarIconsOutline.user,
                             size: 18,
                           ),
                         ),

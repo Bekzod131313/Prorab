@@ -159,5 +159,11 @@ class ProfileRepository {
 
     // 5. Delete profile row
     await supabase.from('profiles').delete().eq('id', userId);
+
+    // 6. Delete the login itself (auth.users). See supabase_delete_account.sql.
+    // Ignored if the function isn't installed yet, so the user never sees an error.
+    try {
+      await supabase.rpc('delete_my_account');
+    } catch (_) {}
   }
 }

@@ -1,3 +1,4 @@
+import 'package:solar_icons/solar_icons.dart';
 import 'package:flutter/material.dart';
 
 import '../l10n/strings.dart';
@@ -333,7 +334,7 @@ class _WorkersScreenState extends State<WorkersScreen> {
                   borderRadius: BorderRadius.circular(12),
                 ),
               ),
-              icon: const Icon(Icons.add_rounded, size: 18, color: Colors.white),
+              icon: const Icon(SolarIconsOutline.addCircle, size: 18, color: Colors.white),
               label: Text(
                 tr('add'),
                 style: const TextStyle(
@@ -360,7 +361,7 @@ class _WorkersScreenState extends State<WorkersScreen> {
                       onChanged: (val) => setState(() => _searchQuery = val),
                       decoration: InputDecoration(
                         hintText: tr('search'),
-                        prefixIcon: const Icon(Icons.search_rounded, color: AppColors.muted, size: 20),
+                        prefixIcon: const Icon(SolarIconsOutline.magnifier, color: AppColors.muted, size: 20),
                         filled: true,
                         fillColor: Colors.white,
                         contentPadding: const EdgeInsets.symmetric(vertical: 10, horizontal: 16),
@@ -499,7 +500,7 @@ class _WorkersScreenState extends State<WorkersScreen> {
                                                     if (worker.isAddedByOther) ...[
                                                       const SizedBox(width: 4),
                                                       const Icon(
-                                                        Icons.star_rounded,
+                                                        SolarIconsBold.star,
                                                         size: 16,
                                                         color: Color(0xFFFFB800),
                                                       ),

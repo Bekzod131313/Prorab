@@ -1,3 +1,4 @@
+import 'package:solar_icons/solar_icons.dart';
 import 'package:flutter/material.dart';
 
 import '../l10n/strings.dart';
@@ -58,7 +59,7 @@ class AddWorkerGlobalSheet extends StatelessWidget {
                     hintText: '90 123 45 67',
                     prefixText: '+998 ',
                     prefixStyle: TextStyle(color: AppColors.text),
-                    prefixIcon: Icon(Icons.phone_outlined, size: 18),
+                    prefixIcon: Icon(SolarIconsOutline.phoneRounded, size: 18),
                   ),
                 ),
                 const SizedBox(height: 12),
@@ -66,7 +67,7 @@ class AddWorkerGlobalSheet extends StatelessWidget {
                   controller: kasbCtrl,
                   decoration: InputDecoration(
                     hintText: tr('profession_hint'),
-                    prefixIcon: const Icon(Icons.work_outline_rounded, size: 18),
+                    prefixIcon: const Icon(SolarIconsOutline.suitcase, size: 18),
                   ),
                 ),
                 const SizedBox(height: 24),

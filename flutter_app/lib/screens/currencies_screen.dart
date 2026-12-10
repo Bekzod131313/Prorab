@@ -1,3 +1,4 @@
+import 'package:solar_icons/solar_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import '../l10n/strings.dart';
@@ -80,7 +81,7 @@ class _CurrenciesScreenState extends State<CurrenciesScreen> {
             surfaceTintColor: Colors.transparent,
             elevation: 0,
             leading: IconButton(
-              icon: const Icon(Icons.arrow_back_rounded, color: AppColors.text),
+              icon: const Icon(SolarIconsOutline.arrowLeft, color: AppColors.text),
               onPressed: () => Navigator.of(context).pop(),
             ),
             title: Text(
@@ -99,7 +100,7 @@ class _CurrenciesScreenState extends State<CurrenciesScreen> {
                         height: 20,
                         child: CircularProgressIndicator(strokeWidth: 2),
                       )
-                    : const Icon(Icons.refresh_rounded, color: AppColors.text2),
+                    : const Icon(SolarIconsOutline.refresh, color: AppColors.text2),
                 onPressed: _loading ? null : _refreshRates,
                 tooltip: tr('rates_updated'),
               ),
@@ -158,7 +159,7 @@ class _CurrenciesScreenState extends State<CurrenciesScreen> {
                   decoration: InputDecoration(
                     hintText: tr('search_currency'),
                     hintStyle: const TextStyle(color: AppColors.muted, fontSize: 14),
-                    prefixIcon: const Icon(Icons.search_rounded, color: AppColors.muted),
+                    prefixIcon: const Icon(SolarIconsOutline.magnifier, color: AppColors.muted),
                     contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
                     filled: true,
                     fillColor: AppColors.card,
@@ -225,7 +226,7 @@ class _CurrenciesScreenState extends State<CurrenciesScreen> {
         children: [
           Row(
             children: [
-              const Icon(Icons.calculate_rounded, color: AppColors.accent, size: 20),
+              const Icon(SolarIconsBold.calculator, color: AppColors.accent, size: 20),
               const SizedBox(width: 8),
               Text(
                 tr('currency_converter'),
@@ -289,7 +290,7 @@ class _CurrenciesScreenState extends State<CurrenciesScreen> {
                     backgroundColor: AppColors.bg,
                     side: const BorderSide(color: AppColors.border),
                   ),
-                  icon: const Icon(Icons.swap_horiz_rounded, color: AppColors.accent),
+                  icon: const Icon(SolarIconsOutline.transferHorizontal, color: AppColors.accent),
                   onPressed: () {
                     setState(() {
                       final temp = _fromCurrency;
@@ -379,7 +380,7 @@ class _CurrenciesScreenState extends State<CurrenciesScreen> {
         child: DropdownButton<String>(
           value: value,
           isExpanded: true,
-          icon: const Icon(Icons.arrow_drop_down_rounded, color: AppColors.text2),
+          icon: const Icon(SolarIconsBold.altArrowDown, color: AppColors.text2),
           onChanged: onChanged,
           items: rates.map((r) {
             return DropdownMenuItem<String>(

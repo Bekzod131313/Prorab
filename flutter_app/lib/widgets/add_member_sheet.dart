@@ -1,3 +1,5 @@
+import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:solar_icons/solar_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
@@ -116,7 +118,7 @@ class _AddMemberSheetState extends State<AddMemberSheet> {
                 hintText: '90 123 45 67',
                 prefixText: '+998 ',
                 prefixStyle: TextStyle(color: AppColors.text),
-                prefixIcon: Icon(Icons.phone_outlined, size: 18),
+                prefixIcon: Icon(SolarIconsOutline.phoneRounded, size: 18),
               ),
             ),
             const SizedBox(height: 12),
@@ -124,7 +126,7 @@ class _AddMemberSheetState extends State<AddMemberSheet> {
               controller: widget.kasbCtrl,
               decoration: InputDecoration(
                 hintText: tr('profession_hint'),
-                prefixIcon: const Icon(Icons.work_outline_rounded, size: 18),
+                prefixIcon: const Icon(SolarIconsOutline.suitcase, size: 18),
               ),
             ),
             const SizedBox(height: 12),
@@ -160,7 +162,7 @@ class _AddMemberSheetState extends State<AddMemberSheet> {
                 hintText: _selectedCurrency == 'UZS'
                     ? "${tr('salary')} (${tr('currency_uzs')}) (${tr('optional')})"
                     : "${tr('salary')} (\$) (${tr('optional')})",
-                prefixIcon: const Icon(Icons.payments_outlined, size: 18),
+                prefixIcon: const Icon(SolarIconsOutline.wadOfMoney, size: 18),
               ),
             ),
             const SizedBox(height: 16),
@@ -200,7 +202,7 @@ class _AddMemberSheetState extends State<AddMemberSheet> {
             ),
           ] else ...[
             ElevatedButton.icon(
-              icon: const Icon(Icons.person_add_alt_1_rounded, size: 18),
+              icon: const Icon(SolarIconsBold.userPlus, size: 18),
               label: Text(tr('add_new_worker'), style: const TextStyle(fontWeight: FontWeight.w800)),
               onPressed: () => setState(() => _showNewWorkerFields = true),
               style: ElevatedButton.styleFrom(
@@ -282,8 +284,8 @@ class _AddMemberSheetState extends State<AddMemberSheet> {
                         : null,
                     trailing: Icon(
                       isSelected
-                          ? Icons.check_circle_rounded
-                          : Icons.radio_button_unchecked_rounded,
+                          ? SolarIconsBold.checkCircle
+                          : PhosphorIconsRegular.circle,
                       color: isSelected ? AppColors.accent : AppColors.border,
                       size: 22,
                     ),
@@ -441,7 +443,7 @@ class _AddMemberSheetState extends State<AddMemberSheet> {
               ),
             ),
             const SizedBox(width: 4),
-            const Icon(Icons.calendar_month_outlined, size: 14, color: AppColors.accent),
+            const Icon(SolarIconsOutline.calendar, size: 14, color: AppColors.accent),
           ],
         ),
       ),

@@ -1,3 +1,5 @@
+import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:solar_icons/solar_icons.dart';
 import 'package:flutter/material.dart';
 
 import '../data/project_repository.dart';
@@ -194,19 +196,19 @@ class _ProjectsScreenState extends State<ProjectsScreen> {
           const Divider(color: AppColors.border),
           ListTile(
             contentPadding: EdgeInsets.zero,
-            leading: Icon(project.status == 'done' ? Icons.restart_alt_rounded : Icons.check_circle_outline_rounded, color: AppColors.green),
+            leading: Icon(project.status == 'done' ? SolarIconsOutline.restart : SolarIconsOutline.checkCircle, color: AppColors.green),
             title: Text(project.status == 'done' ? 'Faolga qaytarish' : 'Yakunlandi deb belgilash'),
             onTap: () => Navigator.of(ctx).pop('toggleDone'),
           ),
           ListTile(
             contentPadding: EdgeInsets.zero,
-            leading: const Icon(Icons.copy_rounded, color: AppColors.muted),
+            leading: const Icon(SolarIconsOutline.copy, color: AppColors.muted),
             title: Text(tr('cancel') == 'Bekor' ? "Nusxa ko'chirish" : "Duplicate"),
             onTap: () => Navigator.of(ctx).pop('duplicate'),
           ),
           ListTile(
             contentPadding: EdgeInsets.zero,
-            leading: const Icon(Icons.delete_outline_rounded, color: AppColors.red),
+            leading: const Icon(SolarIconsOutline.trashBinMinimalistic, color: AppColors.red),
             title: Text(tr('delete'), style: const TextStyle(color: AppColors.red)),
             onTap: () => Navigator.of(ctx).pop('delete'),
           ),
@@ -277,7 +279,7 @@ class _ProjectsScreenState extends State<ProjectsScreen> {
                     borderRadius: BorderRadius.circular(12),
                   ),
                 ),
-                icon: const Icon(Icons.add_rounded, size: 18, color: Colors.white),
+                icon: const Icon(SolarIconsOutline.addCircle, size: 18, color: Colors.white),
                 label: Text(
                   tr('new_project'),
                   style: const TextStyle(
@@ -305,9 +307,9 @@ class _ProjectsScreenState extends State<ProjectsScreen> {
                           onChanged: (v) => setState(() => _search = v),
                           decoration: InputDecoration(
                             hintText: tr('search'),
-                            prefixIcon: const Icon(Icons.search_rounded, color: AppColors.muted, size: 20),
+                            prefixIcon: const Icon(SolarIconsOutline.magnifier, color: AppColors.muted, size: 20),
                             suffixIcon: _search.isNotEmpty
-                                ? IconButton(icon: const Icon(Icons.clear_rounded, size: 18), onPressed: () { _searchCtrl.clear(); setState(() => _search = ''); })
+                                ? IconButton(icon: const Icon(PhosphorIconsRegular.x, size: 18), onPressed: () { _searchCtrl.clear(); setState(() => _search = ''); })
                                 : null,
                             filled: true,
                             fillColor: Colors.white,

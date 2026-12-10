@@ -1,3 +1,5 @@
+import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:solar_icons/solar_icons.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
@@ -10,6 +12,45 @@ import '../services/currency_service.dart';
 import '../theme/app_theme.dart';
 import '../utils/price_formatter.dart';
 import '../utils/haptics.dart';
+
+/// Icons a user can pick for a custom category. Saved categories store the
+/// icon's codePoint, so it's looked up here instead of building a new
+/// IconData at runtime (that breaks icon tree shaking in release builds).
+const List<IconData> _categoryIcons = [
+  Icons.local_offer_outlined,
+  Icons.work_outline_rounded,
+  Icons.shopping_cart_outlined,
+  Icons.local_gas_station_outlined,
+  Icons.local_shipping_outlined,
+  Icons.home_outlined,
+  Icons.build_outlined,
+  Icons.bolt_outlined,
+  Icons.card_giftcard_outlined,
+];
+
+/// Icons the picker offered before July 2026; older saved categories use them.
+const List<IconData> _legacyCategoryIcons = [
+  Icons.category_rounded,
+  Icons.construction_rounded,
+  Icons.local_shipping_rounded,
+  Icons.build_rounded,
+  Icons.bolt_rounded,
+  Icons.water_drop_rounded,
+  Icons.shopping_cart_rounded,
+  Icons.handyman_rounded,
+  Icons.electrical_services_rounded,
+  Icons.plumbing_rounded,
+  Icons.local_gas_station_rounded,
+  Icons.receipt_long_rounded,
+  Icons.attach_money_rounded,
+];
+
+IconData _categoryIconFor(int codePoint) {
+  for (final icon in [..._categoryIcons, ..._legacyCategoryIcons]) {
+    if (icon.codePoint == codePoint) return icon;
+  }
+  return Icons.category_rounded;
+}
 
 class ExpenseCategoryItem {
   final String name;
@@ -104,7 +145,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
     if (widget.isIncome) {
       final defaultMijoz = ExpenseCategoryItem(
         name: tr('cat_customer'),
-        icon: Icons.person_rounded,
+        icon: SolarIconsBold.user,
       );
       final cats = [
         defaultMijoz,
@@ -141,7 +182,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
     final cats = [
       ExpenseCategoryItem(
         name: tr('cat_worker'),
-        icon: Icons.engineering_rounded,
+        icon: SolarIconsBold.userHandUp,
         isWorker: true,
       ),
       ...customCats,
@@ -220,7 +261,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
             final codeStr = target.substring(0, idx);
             final cp = int.tryParse(codeStr);
             if (cp != null) {
-              icon = IconData(cp, fontFamily: 'MaterialIcons');
+              icon = _categoryIconFor(cp);
               cleanName = target.substring(idx + 1);
             }
           }
@@ -296,17 +337,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
   Future<ExpenseCategoryItem?> _openAddCategoryDialog() async {
     final nameCtrl = TextEditingController();
 
-    final icons = <IconData>[
-      Icons.local_offer_outlined,
-      Icons.work_outline_rounded,
-      Icons.shopping_cart_outlined,
-      Icons.local_gas_station_outlined,
-      Icons.local_shipping_outlined,
-      Icons.home_outlined,
-      Icons.build_outlined,
-      Icons.bolt_outlined,
-      Icons.card_giftcard_outlined,
-    ];
+    const icons = _categoryIcons;
 
     IconData selectedIcon = icons[0];
     const iconColor = AppColors.accent;
@@ -614,10 +645,10 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
   }
 
   IconData _fileIcon(ProjectFile f) {
-    if (f.isImage) return Icons.image_outlined;
-    if (f.isPdf) return Icons.picture_as_pdf_outlined;
-    if (f.isExcel) return Icons.table_chart_outlined;
-    return Icons.insert_drive_file_outlined;
+    if (f.isImage) return SolarIconsOutline.gallery;
+    if (f.isPdf) return SolarIconsOutline.documentText;
+    if (f.isExcel) return SolarIconsOutline.billList;
+    return SolarIconsOutline.file;
   }
 
   Color _fileColor(ProjectFile f) {
@@ -642,7 +673,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
         backgroundColor: AppColors.bg,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded),
+          icon: const Icon(SolarIconsOutline.arrowLeft),
           onPressed: () => Navigator.of(context).pop(null),
         ),
         title: Text(
@@ -729,7 +760,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
                         hintText: _selectedCurrencyCode == 'UZS'
                             ? "${tr('amount')} (${tr('currency_uzs')})"
                             : "${tr('amount')} (\$)",
-                        prefixIcon: const Icon(Icons.payments_outlined, size: 22),
+                        prefixIcon: const Icon(SolarIconsOutline.wadOfMoney, size: 22),
                         contentPadding: const EdgeInsets.symmetric(
                           horizontal: 16,
                           vertical: 18,
@@ -908,7 +939,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
                               child: Column(
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
-                                  const Icon(Icons.add_rounded,
+                                  const Icon(SolarIconsOutline.addCircle,
                                       size: 22, color: AppColors.accent),
                                   const SizedBox(height: 4),
                                   Text(
@@ -987,7 +1018,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
                                               trailing:
                                                   _selectedToUserId == w.userId
                                                       ? const Icon(
-                                                          Icons.check_circle_rounded,
+                                                          SolarIconsBold.checkCircle,
                                                           color: AppColors.accent,
                                                         )
                                                       : null,
@@ -1053,7 +1084,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
                                     ),
                                   ),
                                   const Icon(
-                                    Icons.keyboard_arrow_down_rounded,
+                                    SolarIconsOutline.altArrowDown,
                                     color: AppColors.muted,
                                   ),
                                 ],
@@ -1070,7 +1101,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
                       controller: _noteCtrl,
                       decoration: InputDecoration(
                         hintText: tr('comment_hint'),
-                        prefixIcon: const Icon(Icons.note_alt_outlined, size: 20),
+                        prefixIcon: const Icon(SolarIconsOutline.penNewSquare, size: 20),
                         contentPadding: const EdgeInsets.symmetric(
                           horizontal: 16,
                           vertical: 16,
@@ -1099,7 +1130,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
                             ),
                             TextButton.icon(
                               onPressed: _openFileSelectionSheet,
-                              icon: const Icon(Icons.attach_file_rounded, size: 16),
+                              icon: const Icon(SolarIconsOutline.paperclip, size: 16),
                               label: Text(
                                 _selectedFiles.isEmpty
                                     ? tr('attach_files')
@@ -1144,7 +1175,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
                                       ),
                                     ),
                                     IconButton(
-                                      icon: const Icon(Icons.close_rounded,
+                                      icon: const Icon(PhosphorIconsRegular.x,
                                           size: 18, color: AppColors.muted),
                                       padding: EdgeInsets.zero,
                                       constraints: const BoxConstraints(),
@@ -1163,7 +1194,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
                         ] else ...[
                           OutlinedButton.icon(
                             onPressed: _openFileSelectionSheet,
-                            icon: const Icon(Icons.attach_file_rounded, size: 18),
+                            icon: const Icon(SolarIconsOutline.paperclip, size: 18),
                             label: Text(tr('attach_files')),
                             style: OutlinedButton.styleFrom(
                               foregroundColor: AppColors.text2,
@@ -1308,7 +1339,7 @@ class __FileSelectionBottomSheetState
                   ),
                   child: Row(
                     children: [
-                      const Icon(Icons.image_outlined,
+                      const Icon(SolarIconsOutline.gallery,
                           size: 18, color: AppColors.accent),
                       const SizedBox(width: 8),
                       Expanded(
@@ -1483,7 +1514,7 @@ class __FileSelectionBottomSheetState
                   ),
                   child: Row(
                     children: [
-                      const Icon(Icons.insert_drive_file_outlined,
+                      const Icon(SolarIconsOutline.file,
                           size: 18, color: AppColors.accent),
                       const SizedBox(width: 8),
                       Expanded(
@@ -1587,10 +1618,10 @@ class __FileSelectionBottomSheetState
   }
 
   IconData _fileIcon(ProjectFile f) {
-    if (f.isImage) return Icons.image_outlined;
-    if (f.isPdf) return Icons.picture_as_pdf_outlined;
-    if (f.isExcel) return Icons.table_chart_outlined;
-    return Icons.insert_drive_file_outlined;
+    if (f.isImage) return SolarIconsOutline.gallery;
+    if (f.isPdf) return SolarIconsOutline.documentText;
+    if (f.isExcel) return SolarIconsOutline.billList;
+    return SolarIconsOutline.file;
   }
 
   Color _fileColor(ProjectFile f) {
@@ -1630,7 +1661,7 @@ class __FileSelectionBottomSheetState
                 ),
               ),
               IconButton(
-                icon: const Icon(Icons.close_rounded, color: AppColors.muted),
+                icon: const Icon(PhosphorIconsRegular.x, color: AppColors.muted),
                 onPressed: () => Navigator.of(context).pop(null),
               ),
             ],
@@ -1643,7 +1674,7 @@ class __FileSelectionBottomSheetState
               Expanded(
                 child: TextButton.icon(
                   onPressed: _uploadImageOnTheSpot,
-                  icon: const Icon(Icons.add_a_photo_outlined, size: 16),
+                  icon: const Icon(SolarIconsOutline.cameraAdd, size: 16),
                   label: Text(
                     tr('upload_image'),
                     style: const TextStyle(fontSize: 12),
@@ -1662,7 +1693,7 @@ class __FileSelectionBottomSheetState
               Expanded(
                 child: TextButton.icon(
                   onPressed: _uploadFileOnTheSpot,
-                  icon: const Icon(Icons.upload_file_outlined, size: 16),
+                  icon: const Icon(SolarIconsOutline.fileSend, size: 16),
                   label: Text(
                     tr('upload_file'),
                     style: const TextStyle(fontSize: 12),
@@ -1694,7 +1725,7 @@ class __FileSelectionBottomSheetState
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             const Icon(
-                              Icons.folder_open_rounded,
+                              SolarIconsOutline.folderOpen,
                               size: 40,
                               color: AppColors.muted,
                             ),

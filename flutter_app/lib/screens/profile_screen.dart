@@ -1,3 +1,5 @@
+import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:solar_icons/solar_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -106,7 +108,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           backgroundColor: Colors.transparent,
           elevation: 0,
           leading: IconButton(
-            icon: const Icon(Icons.close, color: Colors.white, size: 28),
+            icon: const Icon(PhosphorIconsRegular.x, color: Colors.white, size: 28),
             onPressed: () => Navigator.of(ctx).pop(),
           ),
         ),
@@ -225,7 +227,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           elevation: 0,
           leading: !isOwnProfile && Navigator.of(context).canPop()
               ? IconButton(
-                  icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 18, color: AppColors.text),
+                  icon: const Icon(SolarIconsOutline.altArrowLeft, size: 18, color: AppColors.text),
                   onPressed: () => Navigator.of(context).pop(),
                 )
               : null,
@@ -238,7 +240,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ? null
               : [
                   IconButton(
-                    icon: const Icon(Icons.edit_rounded, color: AppColors.accent, size: 22),
+                    icon: const Icon(SolarIconsBold.pen, color: AppColors.accent, size: 22),
                     onPressed: _openEditProfile,
                     tooltip: tr('edit_profile'),
                   ),
@@ -347,7 +349,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           if (_stats != null)
                             _TelegramTile(
                               leading: const _TelegramIconBadge(
-                                icon: Icons.account_balance_wallet_rounded,
+                                icon: SolarIconsBold.wallet,
                                 color: Color(0xFF007AFF),
                               ),
                               title: tr('balance'),
@@ -374,12 +376,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           children: [
                             _TelegramTile(
                               leading: const _TelegramIconBadge(
-                                icon: Icons.settings_rounded,
+                                icon: SolarIconsBold.settings,
                                 color: Color(0xFF6366F1),
                               ),
                               title: tr('settings'),
                               subtitle: tr('settings_sub'),
-                              trailing: const Icon(Icons.chevron_right_rounded, size: 20, color: AppColors.muted),
+                              trailing: const Icon(SolarIconsOutline.altArrowRight, size: 20, color: AppColors.muted),
                               onTap: () async {
                                 final changed = await Navigator.of(context).push<bool>(
                                   MaterialPageRoute(builder: (_) => SettingsScreen(profile: _profile)),
@@ -400,7 +402,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
                       child: Row(
                         children: [
-                          const Icon(Icons.photo_library_rounded, size: 20, color: Color(0xFF34C759)),
+                          const Icon(SolarIconsBold.gallery, size: 20, color: Color(0xFF34C759)),
                           const SizedBox(width: 8),
                           Text(
                             tr('portfolio'),
@@ -425,7 +427,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                 child: Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
-                                    const Icon(Icons.add_photo_alternate_outlined, size: 16, color: AppColors.accent),
+                                    const Icon(SolarIconsOutline.galleryAdd, size: 16, color: AppColors.accent),
                                     const SizedBox(width: 4),
                                     Text(
                                       tr('portfolio_add'),
@@ -593,7 +595,7 @@ class _PortfolioGalleryViewerState extends State<_PortfolioGalleryViewer> {
         actions: [
           if (widget.isOwnProfile)
             IconButton(
-              icon: const Icon(Icons.delete_outline_rounded,
+              icon: const Icon(SolarIconsOutline.trashBinMinimalistic,
                   color: AppColors.red),
               onPressed: () async {
                 final confirm = await showDialog<bool>(

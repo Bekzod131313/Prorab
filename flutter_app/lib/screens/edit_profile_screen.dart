@@ -1,3 +1,4 @@
+import 'package:solar_icons/solar_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -115,7 +116,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
           surfaceTintColor: Colors.transparent,
           elevation: 0,
           leading: IconButton(
-            icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 18, color: AppColors.text),
+            icon: const Icon(SolarIconsOutline.altArrowLeft, size: 18, color: AppColors.text),
             onPressed: () => Navigator.of(context).pop(),
           ),
           title: Text(
@@ -147,7 +148,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                               ? const Center(child: CircularProgressIndicator(strokeWidth: 2))
                               : (_avatarUrl != null && _avatarUrl!.isNotEmpty
                                   ? AppCachedImage(imageUrl: _avatarUrl!, fit: BoxFit.cover)
-                                  : const Icon(Icons.person_rounded, size: 52, color: AppColors.muted)),
+                                  : const Icon(SolarIconsBold.user, size: 52, color: AppColors.muted)),
                         ),
                       ),
                       Positioned(
@@ -162,7 +163,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                               shape: BoxShape.circle,
                               border: Border.all(color: AppColors.bg, width: 2),
                             ),
-                            child: const Icon(Icons.camera_alt_rounded, size: 16, color: Colors.white),
+                            child: const Icon(SolarIconsBold.camera, size: 16, color: Colors.white),
                           ),
                         ),
                       ),
@@ -176,7 +177,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                   controller: _nameCtrl,
                   decoration: InputDecoration(
                     labelText: tr('full_name'),
-                    prefixIcon: const Icon(Icons.person_outline_rounded, size: 20),
+                    prefixIcon: const Icon(SolarIconsOutline.user, size: 20),
                   ),
                 ),
                 const SizedBox(height: 14),
@@ -186,7 +187,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                   keyboardType: TextInputType.phone,
                   decoration: InputDecoration(
                     labelText: tr('phone'),
-                    prefixIcon: const Icon(Icons.phone_outlined, size: 20),
+                    prefixIcon: const Icon(SolarIconsOutline.phoneRounded, size: 20),
                   ),
                 ),
                 const SizedBox(height: 14),
@@ -195,7 +196,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                   controller: _kasbCtrl,
                   decoration: InputDecoration(
                     labelText: tr('profession'),
-                    prefixIcon: const Icon(Icons.work_outline_rounded, size: 20),
+                    prefixIcon: const Icon(SolarIconsOutline.suitcase, size: 20),
                   ),
                 ),
                 const SizedBox(height: 14),
@@ -205,7 +206,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                   keyboardType: TextInputType.number,
                   decoration: InputDecoration(
                     labelText: tr('experience'),
-                    prefixIcon: const Icon(Icons.timeline_rounded, size: 20),
+                    prefixIcon: const Icon(SolarIconsOutline.graphUp, size: 20),
                   ),
                 ),
                 const SizedBox(height: 32),

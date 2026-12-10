@@ -1,3 +1,5 @@
+import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:solar_icons/solar_icons.dart';
 import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:pdf/widgets.dart' as pw;
@@ -75,7 +77,7 @@ class _PdfPreviewScreenState extends State<PdfPreviewScreen> {
         elevation: 0,
         scrolledUnderElevation: 1,
         leading: IconButton(
-          icon: const Icon(Icons.close_rounded),
+          icon: const Icon(PhosphorIconsRegular.x),
           onPressed: () => Navigator.of(context).pop(),
         ),
         title: Column(
@@ -103,7 +105,7 @@ class _PdfPreviewScreenState extends State<PdfPreviewScreen> {
         ),
         actions: [
           IconButton(
-            icon: const Icon(Icons.print_rounded),
+            icon: const Icon(SolarIconsOutline.printer),
             tooltip: tr('report_title'),
             onPressed: () async {
               if (_pdfBytes != null) {
@@ -177,7 +179,7 @@ class _PdfPreviewScreenState extends State<PdfPreviewScreen> {
                               color: Colors.white,
                             ),
                           )
-                        : const Icon(Icons.file_download_rounded, size: 24),
+                        : const Icon(SolarIconsOutline.downloadMinimalistic, size: 24),
                     label: Text(
                       tr('download_pdf_report'),
                       style: const TextStyle(

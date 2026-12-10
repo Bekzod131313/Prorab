@@ -1,3 +1,4 @@
+import 'package:solar_icons/solar_icons.dart';
 import 'package:flutter/material.dart';
 
 import '../models/material.dart';
@@ -41,7 +42,7 @@ class MaterialRow extends StatelessWidget {
               color: const Color(0xFFF59E0B).withOpacity(0.15),
               borderRadius: BorderRadius.circular(12),
             ),
-            child: const Icon(Icons.inventory_2_outlined, color: Color(0xFFF59E0B), size: 18),
+            child: const Icon(SolarIconsOutline.box, color: Color(0xFFF59E0B), size: 18),
           ),
           const SizedBox(width: 12),
           Expanded(

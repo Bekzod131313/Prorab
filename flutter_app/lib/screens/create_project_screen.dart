@@ -1,3 +1,4 @@
+import 'package:solar_icons/solar_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import '../data/project_repository.dart';
@@ -78,7 +79,7 @@ class _CreateProjectScreenState extends State<CreateProjectScreen> {
             elevation: 0,
             surfaceTintColor: Colors.transparent,
             leading: IconButton(
-              icon: const Icon(Icons.arrow_back, color: AppColors.text),
+              icon: const Icon(SolarIconsOutline.arrowLeft, color: AppColors.text),
               onPressed: () => Navigator.of(context).pop(),
             ),
             title: Text(
@@ -131,7 +132,7 @@ class _CreateProjectScreenState extends State<CreateProjectScreen> {
                           decoration: InputDecoration(
                             labelText: tr('start_date'),
                             prefixIcon: const Icon(
-                              Icons.calendar_today_rounded,
+                              SolarIconsOutline.calendarMinimalistic,
                               size: 18,
                             ),
                           ),
@@ -149,7 +150,7 @@ class _CreateProjectScreenState extends State<CreateProjectScreen> {
                           labelText: tr('duration_days'),
                           hintText: tr('duration_days'),
                           prefixIcon: const Icon(
-                            Icons.timer_outlined,
+                            SolarIconsOutline.stopwatch,
                             size: 18,
                           ),
                         ),
@@ -161,7 +162,7 @@ class _CreateProjectScreenState extends State<CreateProjectScreen> {
                           labelText: tr('location'),
                           hintText: '${tr("location")} ${tr("optional")}',
                           prefixIcon: const Icon(
-                            Icons.location_on_outlined,
+                            SolarIconsOutline.mapPoint,
                             size: 18,
                           ),
                         ),
@@ -173,7 +174,7 @@ class _CreateProjectScreenState extends State<CreateProjectScreen> {
                           labelText: tr('client'),
                           hintText: '${tr("client")} ${tr("optional")}',
                           prefixIcon: const Icon(
-                            Icons.person_outline_rounded,
+                            SolarIconsOutline.user,
                             size: 18,
                           ),
                         ),

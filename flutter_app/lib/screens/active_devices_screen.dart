@@ -1,3 +1,4 @@
+import 'package:solar_icons/solar_icons.dart';
 import 'package:flutter/material.dart';
 
 import '../data/session_repository.dart';
@@ -36,11 +37,11 @@ class _ActiveDevicesScreenState extends State<ActiveDevicesScreen> {
   }
 
   IconData _getDeviceIcon(String osName, String deviceType) {
-    if (deviceType == 'web') return Icons.language_rounded;
-    if (osName.contains('iOS') || osName.contains('iPhone')) return Icons.phone_iphone_rounded;
-    if (osName.contains('Android')) return Icons.phone_android_rounded;
-    if (osName.contains('macOS') || osName.contains('Mac')) return Icons.laptop_mac_rounded;
-    return Icons.devices_other_rounded;
+    if (deviceType == 'web') return SolarIconsOutline.global;
+    if (osName.contains('iOS') || osName.contains('iPhone')) return SolarIconsOutline.smartphone;
+    if (osName.contains('Android')) return SolarIconsOutline.smartphone;
+    if (osName.contains('macOS') || osName.contains('Mac')) return SolarIconsOutline.laptop;
+    return SolarIconsOutline.devices;
   }
 
   @override
@@ -69,7 +70,7 @@ class _ActiveDevicesScreenState extends State<ActiveDevicesScreen> {
           surfaceTintColor: Colors.transparent,
           elevation: 0,
           leading: IconButton(
-            icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 18, color: AppColors.text),
+            icon: const Icon(SolarIconsOutline.altArrowLeft, size: 18, color: AppColors.text),
             onPressed: () => Navigator.of(context).pop(),
           ),
           title: Text(
@@ -220,7 +221,7 @@ class _ActiveDevicesScreenState extends State<ActiveDevicesScreen> {
                           child: Column(
                             children: [
                               Icon(
-                                Icons.phonelink_off_rounded,
+                                SolarIconsOutline.slashCircle,
                                 size: 40,
                                 color: AppColors.muted.withValues(alpha: 0.6),
                               ),

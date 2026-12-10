@@ -1,3 +1,4 @@
+import 'package:solar_icons/solar_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
@@ -163,7 +164,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     subtitle: p.manzil != null
                         ? Text(p.manzil!, style: const TextStyle(fontSize: 12))
                         : null,
-                    trailing: const Icon(Icons.chevron_right_rounded,
+                    trailing: const Icon(SolarIconsOutline.altArrowRight,
                         color: AppColors.muted),
                     onTap: () => Navigator.of(ctx).pop(p),
                   ),
@@ -209,7 +210,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     shape: BoxShape.circle,
                     border: Border.all(color: AppColors.border),
                   ),
-                  child: const Icon(Icons.currency_exchange_rounded,
+                  child: const Icon(SolarIconsOutline.dollar,
                       size: 20, color: AppColors.text2),
                 ),
                 onPressed: () async {
@@ -232,7 +233,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                         shape: BoxShape.circle,
                         border: Border.all(color: AppColors.border),
                       ),
-                      child: const Icon(Icons.notifications_none_rounded,
+                      child: const Icon(SolarIconsOutline.bell,
                           size: 20, color: AppColors.text2),
                     ),
                     if (_unreadNotifsCount > 0)
@@ -377,7 +378,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                             child: _HeroActionBtn(
                               label: tr('income'),
                               subtitle: tr('add'),
-                              icon: Icons.arrow_downward_rounded,
+                              icon: SolarIconsOutline.arrowDown,
                               color: AppColors.accent,
                               onTap: () => _openQuickAdd(
                                 isIncome: true,
@@ -390,7 +391,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                             child: _HeroActionBtn(
                               label: tr('expense'),
                               subtitle: tr('add'),
-                              icon: Icons.arrow_upward_rounded,
+                              icon: SolarIconsOutline.arrowUp,
                               color: AppColors.green,
                               onTap: () => _openQuickAdd(
                                 isIncome: false,
@@ -446,14 +447,14 @@ class _DashboardScreenState extends State<DashboardScreen> {
                           ),
                           const Divider(color: AppColors.border, height: 1),
                           _InfoRow(
-                            icon: Icons.calendar_today_rounded,
+                            icon: SolarIconsOutline.calendarMinimalistic,
                             label: tr('start_date'),
                             value: startFmt,
                           ),
                           const Divider(
                               color: AppColors.border, height: 1, indent: 56),
                           _InfoRow(
-                            icon: Icons.access_time_rounded,
+                            icon: SolarIconsOutline.clockCircle,
                             label: tr('completed'),
                             value: endFmt,
                           ),
@@ -494,7 +495,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(Icons.swap_horiz_rounded,
+                Icon(SolarIconsOutline.transferHorizontal,
                     size: 14, color: AppColors.muted.withOpacity(0.7)),
                 const SizedBox(width: 4),
                 Text(
@@ -653,7 +654,7 @@ class _ProjectSelectorOverviewBar extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Icon(
-                      selected ? Icons.folder_rounded : Icons.folder_outlined,
+                      selected ? SolarIconsBold.folder : SolarIconsOutline.folder,
                       size: 18,
                       color: selected ? Colors.white : AppColors.accent,
                     ),
@@ -669,7 +670,7 @@ class _ProjectSelectorOverviewBar extends StatelessWidget {
                     ),
                     if (selected) ...[
                       const SizedBox(width: 6),
-                      const Icon(Icons.check_circle_rounded,
+                      const Icon(SolarIconsBold.checkCircle,
                           size: 16, color: Colors.white),
                     ],
                   ],
@@ -693,7 +694,7 @@ class _InfoRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isStart = icon == Icons.calendar_today_rounded;
+    final isStart = icon == SolarIconsOutline.calendarMinimalistic;
     final color = isStart ? AppColors.accent : AppColors.orange;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
@@ -746,7 +747,7 @@ class _EmptyProjectsCard extends StatelessWidget {
             decoration: BoxDecoration(
                 color: AppColors.accent.withOpacity(0.1),
                 shape: BoxShape.circle),
-            child: const Icon(Icons.folder_open_rounded,
+            child: const Icon(SolarIconsOutline.folderOpen,
                 size: 28, color: AppColors.accent),
           ),
           const SizedBox(height: 12),

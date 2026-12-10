@@ -1,3 +1,4 @@
+import 'package:solar_icons/solar_icons.dart';
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
@@ -194,8 +195,8 @@ class _AdminPanelScreenState extends State<AdminPanelScreen> with SingleTickerPr
         backgroundColor: AppColors.bg,
         title: const Text('Admin Panel', style: TextStyle(fontWeight: FontWeight.w800)),
         actions: [
-          IconButton(icon: const Icon(Icons.settings_outlined), onPressed: _openSettingsDialog),
-          IconButton(icon: const Icon(Icons.refresh_rounded), onPressed: _loadAllData),
+          IconButton(icon: const Icon(SolarIconsOutline.settings), onPressed: _openSettingsDialog),
+          IconButton(icon: const Icon(SolarIconsOutline.refresh), onPressed: _loadAllData),
         ],
         bottom: TabBar(
           controller: _tabCtrl,
@@ -242,7 +243,7 @@ class _AdminPanelScreenState extends State<AdminPanelScreen> with SingleTickerPr
                 minimumSize: const Size.fromHeight(44),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
               ),
-              icon: const Icon(Icons.campaign_outlined, color: Colors.white),
+              icon: const Icon(SolarIconsOutline.notificationUnreadLines, color: Colors.white),
               label: Text("Barchaga bildirishnoma yuborish (${usersWithToken.length})",
                   style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
               onPressed: () => _openSendAllDialog(usersWithToken),
@@ -304,7 +305,7 @@ class _AdminPanelScreenState extends State<AdminPanelScreen> with SingleTickerPr
                     ),
                     IconButton(
                       icon: Icon(
-                        Icons.notifications_active_outlined,
+                        SolarIconsOutline.bellBing,
                         color: hasToken ? AppColors.accent : AppColors.muted.withOpacity(0.4),
                       ),
                       tooltip: hasToken ? 'Push-bildirishnoma jo\'natish' : 'FCM Token topilmadi',
@@ -534,7 +535,7 @@ class _AdminPanelScreenState extends State<AdminPanelScreen> with SingleTickerPr
                 width: 36, height: 36,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(color: color.withOpacity(0.1), borderRadius: BorderRadius.circular(10)),
-                child: Icon(isIncome ? Icons.arrow_downward_rounded : Icons.arrow_upward_rounded, size: 18, color: color),
+                child: Icon(isIncome ? SolarIconsOutline.arrowDown : SolarIconsOutline.arrowUp, size: 18, color: color),
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -637,7 +638,7 @@ class _AdminPanelScreenState extends State<AdminPanelScreen> with SingleTickerPr
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child: Icon(
-                        isSuccess ? Icons.check_circle_outline_rounded : Icons.highlight_off_rounded,
+                        isSuccess ? SolarIconsOutline.checkCircle : SolarIconsOutline.closeCircle,
                         color: isSuccess ? const Color(0xFF16A34A) : const Color(0xFFEF4444),
                         size: 20,
                       ),

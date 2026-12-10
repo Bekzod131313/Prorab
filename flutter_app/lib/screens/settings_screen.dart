@@ -1,3 +1,5 @@
+import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:solar_icons/solar_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -183,7 +185,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               surfaceTintColor: Colors.transparent,
               elevation: 0,
               leading: IconButton(
-                icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 18, color: AppColors.text),
+                icon: const Icon(SolarIconsOutline.altArrowLeft, size: 18, color: AppColors.text),
                 onPressed: () => Navigator.of(context).pop(_hasChanged),
               ),
               title: Text(
@@ -201,12 +203,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 children: [
                   _SettingsTile(
                     leading: const _SettingsIconBadge(
-                      icon: Icons.lock_rounded,
+                      icon: SolarIconsBold.lock,
                       color: Color(0xFFFF9500),
                     ),
                     title: tr('security_and_pin'),
                     subtitle: _pinLockEnabled ? tr('enabled') : tr('disabled'),
-                    trailing: const Icon(Icons.chevron_right_rounded, size: 20, color: AppColors.muted),
+                    trailing: const Icon(SolarIconsOutline.altArrowRight, size: 20, color: AppColors.muted),
                     onTap: () async {
                       await Navigator.of(context).push(
                         MaterialPageRoute(builder: (_) => const SecuritySettingsScreen()),
@@ -216,12 +218,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   ),
                   _SettingsTile(
                     leading: const _SettingsIconBadge(
-                      icon: Icons.devices_rounded,
+                      icon: SolarIconsOutline.devices,
                       color: Color(0xFF007AFF),
                     ),
                     title: tr('active_devices'),
                     subtitle: tr('active_devices_sub'),
-                    trailing: const Icon(Icons.chevron_right_rounded, size: 20, color: AppColors.muted),
+                    trailing: const Icon(SolarIconsOutline.altArrowRight, size: 20, color: AppColors.muted),
                     onTap: () {
                       Navigator.of(context).push(
                         MaterialPageRoute(builder: (_) => const ActiveDevicesScreen()),
@@ -238,7 +240,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 children: [
                   _SettingsTile(
                     leading: const _SettingsIconBadge(
-                      icon: Icons.language_rounded,
+                      icon: SolarIconsOutline.global,
                       color: Color(0xFFAF52DE),
                     ),
                     title: tr('language'),
@@ -250,7 +252,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: AppColors.muted),
                         ),
                         const SizedBox(width: 4),
-                        const Icon(Icons.chevron_right_rounded, size: 20, color: AppColors.muted),
+                        const Icon(SolarIconsOutline.altArrowRight, size: 20, color: AppColors.muted),
                       ],
                     ),
                     onTap: _showLanguageBottomSheet,
@@ -259,7 +261,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     valueListenable: CurrencyService().displayCurrencyNotifier,
                     builder: (ctx, activeCurrency, _) => _SettingsTile(
                       leading: const _SettingsIconBadge(
-                        icon: Icons.payments_rounded,
+                        icon: SolarIconsBold.wadOfMoney,
                         color: Color(0xFF30B0C7),
                       ),
                       title: tr('currency'),
@@ -271,7 +273,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                             style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: AppColors.muted),
                           ),
                           const SizedBox(width: 4),
-                          const Icon(Icons.chevron_right_rounded, size: 20, color: AppColors.muted),
+                          const Icon(SolarIconsOutline.altArrowRight, size: 20, color: AppColors.muted),
                         ],
                       ),
                       onTap: _showCurrencyBottomSheet,
@@ -287,12 +289,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   children: [
                     _SettingsTile(
                       leading: const _SettingsIconBadge(
-                        icon: Icons.admin_panel_settings_rounded,
+                        icon: SolarIconsBold.shieldStar,
                         color: Color(0xFFFF3B30),
                       ),
                       title: "Admin Panel",
                       subtitle: tr('admin_panel_sub'),
-                      trailing: const Icon(Icons.chevron_right_rounded, size: 20, color: AppColors.muted),
+                      trailing: const Icon(SolarIconsOutline.altArrowRight, size: 20, color: AppColors.muted),
                       onTap: () {
                         Navigator.of(context).push(
                           MaterialPageRoute(builder: (_) => const AdminPanelScreen()),
@@ -310,11 +312,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 children: [
                   _SettingsTile(
                     leading: const _SettingsIconBadge(
-                      icon: Icons.logout_rounded,
+                      icon: SolarIconsOutline.logout,
                       color: Color(0xFF8E8E93),
                     ),
                     title: tr('logout'),
-                    trailing: const Icon(Icons.chevron_right_rounded, size: 20, color: AppColors.muted),
+                    trailing: const Icon(SolarIconsOutline.altArrowRight, size: 20, color: AppColors.muted),
                     onTap: () async {
                       final confirm = await showDialog<bool>(
                         context: context,
@@ -343,12 +345,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   ),
                   _SettingsTile(
                     leading: const _SettingsIconBadge(
-                      icon: Icons.delete_forever_rounded,
+                      icon: SolarIconsBold.trashBinMinimalistic,
                       color: Color(0xFFFF3B30),
                     ),
                     title: tr('delete_account'),
                     titleColor: AppColors.red,
-                    trailing: const Icon(Icons.chevron_right_rounded, size: 20, color: AppColors.muted),
+                    trailing: const Icon(SolarIconsOutline.altArrowRight, size: 20, color: AppColors.muted),
                     onTap: () async {
                       final confirm1 = await showDialog<bool>(
                         context: context,
@@ -605,9 +607,9 @@ class _SelectOptionTile extends StatelessWidget {
               ),
             ),
             if (isSelected)
-              const Icon(Icons.check_circle_rounded, color: AppColors.accent, size: 22)
+              const Icon(SolarIconsBold.checkCircle, color: AppColors.accent, size: 22)
             else
-              const Icon(Icons.circle_outlined, color: AppColors.muted, size: 22),
+              const Icon(PhosphorIconsRegular.circle, color: AppColors.muted, size: 22),
           ],
         ),
       ),

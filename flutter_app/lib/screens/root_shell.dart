@@ -1,3 +1,4 @@
+import 'package:solar_icons/solar_icons.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -13,6 +14,7 @@ import 'auth_screen.dart';
 import '../data/session_repository.dart';
 import '../main.dart';
 import '../utils/haptics.dart';
+import '../widgets/app_update_gate.dart';
 
 class RootShell extends StatefulWidget {
   const RootShell({super.key});
@@ -25,7 +27,7 @@ class RootShell extends StatefulWidget {
   State<RootShell> createState() => RootShellState();
 }
 
-class RootShellState extends State<RootShell> {
+class RootShellState extends State<RootShell> with RouteAware {
   int _index = 0;
   StreamSubscription<AuthState>? _authSub;
   Timer? _sessionCheckTimer;
@@ -76,7 +78,31 @@ class RootShellState extends State<RootShell> {
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final route = ModalRoute.of(context);
+    if (route != null) appRouteObserver.subscribe(this, route);
+  }
+
+  // Soft-update banner shows only while this screen is on top.
+  // Applied after the frame: these can fire mid-build, where changing an
+  // ancestor's state isn't allowed.
+  void _setOnTop(bool value) => WidgetsBinding.instance
+      .addPostFrameCallback((_) => mainShellOnTop.value = value);
+
+  @override
+  void didPush() => _setOnTop(true);
+  @override
+  void didPopNext() => _setOnTop(true);
+  @override
+  void didPushNext() => _setOnTop(false);
+  @override
+  void didPop() => _setOnTop(false);
+
+  @override
   void dispose() {
+    appRouteObserver.unsubscribe(this);
+    _setOnTop(false);
     _authSub?.cancel();
     _sessionCheckTimer?.cancel();
     super.dispose();
@@ -88,11 +114,11 @@ class RootShellState extends State<RootShell> {
   }
 
   static const _icons = [
-    (Icons.home_outlined, Icons.home_rounded),
-    (Icons.folder_outlined, Icons.folder_rounded),
-    (Icons.bar_chart_outlined, Icons.bar_chart_rounded),
-    (Icons.people_outline_rounded, Icons.people_rounded),
-    (Icons.person_outline_rounded, Icons.person_rounded),
+    (SolarIconsOutline.home2, SolarIconsBold.home2),
+    (SolarIconsOutline.folder, SolarIconsBold.folder),
+    (SolarIconsOutline.chart, SolarIconsBold.chart),
+    (SolarIconsOutline.usersGroupRounded, SolarIconsBold.usersGroupRounded),
+    (SolarIconsOutline.user, SolarIconsBold.user),
   ];
 
   static const _keys = ['nav_home', 'nav_projects', 'nav_report', 'nav_workers', 'nav_profile'];

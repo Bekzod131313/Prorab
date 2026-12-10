@@ -1,3 +1,4 @@
+import 'package:solar_icons/solar_icons.dart';
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
@@ -238,7 +239,7 @@ class _CreateNotificationScreenState extends State<CreateNotificationScreen> {
               ),
               child: Row(
                 children: [
-                  const Icon(Icons.people_outline_rounded, color: AppColors.accent, size: 24),
+                  const Icon(SolarIconsOutline.usersGroupRounded, color: AppColors.accent, size: 24),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Column(

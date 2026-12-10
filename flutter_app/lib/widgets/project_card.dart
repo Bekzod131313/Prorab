@@ -1,3 +1,4 @@
+import 'package:solar_icons/solar_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
@@ -139,7 +140,7 @@ class ProjectCard extends StatelessWidget {
                             ),
                           ),
                           if (isPinned)
-                            const Icon(Icons.push_pin_rounded, size: 14, color: AppColors.accent),
+                            const Icon(SolarIconsBold.pin, size: 14, color: AppColors.accent),
                         ],
                       ),
                       const SizedBox(height: 5),

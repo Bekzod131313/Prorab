@@ -1,3 +1,4 @@
+import 'package:solar_icons/solar_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:printing/printing.dart';
@@ -301,19 +302,19 @@ class _AnalyticsScreenState extends State<AnalyticsScreen>
                   label: tr('total_income'),
                   value: _totalKirim,
                   color: AppColors.green,
-                  icon: Icons.arrow_downward_rounded),
+                  icon: SolarIconsOutline.arrowDown),
               const SizedBox(height: 8),
               _FinRow(
                   label: tr('total_expense'),
                   value: _totalChiqim,
                   color: AppColors.red,
-                  icon: Icons.arrow_upward_rounded),
+                  icon: SolarIconsOutline.arrowUp),
               const Divider(color: AppColors.border, height: 20),
               _FinRow(
                 label: tr('total_balance'),
                 value: _totalBalance,
                 color: _totalBalance >= 0 ? AppColors.green : AppColors.red,
-                icon: Icons.account_balance_rounded,
+                icon: SolarIconsBold.banknote,
               ),
             ],
           ),
@@ -406,7 +407,7 @@ class _AnalyticsScreenState extends State<AnalyticsScreen>
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: const Icon(
-                      Icons.domain_rounded,
+                      SolarIconsBold.buildings,
                       color: AppColors.accent,
                       size: 20,
                     ),
@@ -458,7 +459,7 @@ class _AnalyticsScreenState extends State<AnalyticsScreen>
                         ),
                       ),
                       icon: const Icon(
-                        Icons.swap_horiz_rounded,
+                        SolarIconsOutline.transferHorizontal,
                         size: 18,
                         color: AppColors.accent,
                       ),
@@ -486,7 +487,7 @@ class _AnalyticsScreenState extends State<AnalyticsScreen>
                       ),
                     ),
                     icon: const Icon(
-                      Icons.file_download_rounded,
+                      SolarIconsOutline.downloadMinimalistic,
                       size: 20,
                       color: AppColors.accent,
                     ),
@@ -546,7 +547,7 @@ class _AnalyticsScreenState extends State<AnalyticsScreen>
                 ),
                 child: const Center(
                   child: Icon(
-                    Icons.domain_rounded,
+                    SolarIconsBold.buildings,
                     color: AppColors.accent,
                     size: 22,
                   ),
@@ -594,7 +595,7 @@ class _AnalyticsScreenState extends State<AnalyticsScreen>
                       const SizedBox(height: 3),
                       Row(
                         children: [
-                          const Icon(Icons.location_on_outlined,
+                          const Icon(SolarIconsOutline.mapPoint,
                               size: 13, color: AppColors.muted),
                           const SizedBox(width: 4),
                           Expanded(
@@ -613,7 +614,7 @@ class _AnalyticsScreenState extends State<AnalyticsScreen>
                       const SizedBox(height: 2),
                       Row(
                         children: [
-                          const Icon(Icons.person_outline_rounded,
+                          const Icon(SolarIconsOutline.user,
                               size: 13, color: AppColors.muted),
                           const SizedBox(width: 4),
                           Expanded(
@@ -640,7 +641,7 @@ class _AnalyticsScreenState extends State<AnalyticsScreen>
                   border: Border.all(color: AppColors.border),
                 ),
                 child: const Icon(
-                  Icons.chevron_right_rounded,
+                  SolarIconsOutline.altArrowRight,
                   color: AppColors.accent,
                   size: 20,
                 ),
@@ -707,7 +708,7 @@ class _AnalyticsScreenState extends State<AnalyticsScreen>
               if (p.manzil != null) ...[
                 const SizedBox(height: 4),
                 Row(children: [
-                  const Icon(Icons.location_on_outlined,
+                  const Icon(SolarIconsOutline.mapPoint,
                       size: 13, color: AppColors.muted),
                   const SizedBox(width: 4),
                   Text(p.manzil!,
@@ -718,7 +719,7 @@ class _AnalyticsScreenState extends State<AnalyticsScreen>
               if (p.mijoz != null) ...[
                 const SizedBox(height: 2),
                 Row(children: [
-                  const Icon(Icons.person_outline_rounded,
+                  const Icon(SolarIconsOutline.user,
                       size: 13, color: AppColors.muted),
                   const SizedBox(width: 4),
                   Text(p.mijoz!,
@@ -731,19 +732,19 @@ class _AnalyticsScreenState extends State<AnalyticsScreen>
                   label: tr('income'),
                   value: income,
                   color: AppColors.green,
-                  icon: Icons.arrow_downward_rounded),
+                  icon: SolarIconsOutline.arrowDown),
               const SizedBox(height: 8),
               _FinRow(
                   label: tr('expense'),
                   value: spend,
                   color: AppColors.red,
-                  icon: Icons.arrow_upward_rounded),
+                  icon: SolarIconsOutline.arrowUp),
               const Divider(color: AppColors.border, height: 20),
               _FinRow(
                 label: tr('balance'),
                 value: balance,
                 color: balance >= 0 ? AppColors.green : AppColors.red,
-                icon: Icons.account_balance_rounded,
+                icon: SolarIconsBold.banknote,
               ),
             ],
           ),

@@ -1,3 +1,5 @@
+import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:solar_icons/solar_icons.dart';
 import 'package:flutter/material.dart';
 
 import '../l10n/strings.dart';
@@ -51,7 +53,7 @@ class _SecuritySettingsScreenState extends State<SecuritySettingsScreen> {
             surfaceTintColor: Colors.transparent,
             elevation: 0,
             leading: IconButton(
-              icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 18, color: AppColors.text),
+              icon: const Icon(SolarIconsOutline.altArrowLeft, size: 18, color: AppColors.text),
               onPressed: () => Navigator.of(context).pop(),
             ),
             title: Text(
@@ -83,7 +85,7 @@ class _SecuritySettingsScreenState extends State<SecuritySettingsScreen> {
                               shape: BoxShape.circle,
                             ),
                             child: const Icon(
-                              Icons.security_rounded,
+                              SolarIconsBold.shieldCheck,
                               size: 32,
                               color: AppColors.accent,
                             ),
@@ -110,9 +112,9 @@ class _SecuritySettingsScreenState extends State<SecuritySettingsScreen> {
                       children: [
                         if (!_pinLockEnabled) ...[
                           _SettingTile(
-                            leading: const _BadgeIcon(icon: Icons.lock_outline_rounded, color: Color(0xFFFF9500)),
+                            leading: const _BadgeIcon(icon: SolarIconsOutline.lock, color: Color(0xFFFF9500)),
                             title: tr('enable_pin'),
-                            trailing: const Icon(Icons.chevron_right_rounded, size: 20, color: AppColors.muted),
+                            trailing: const Icon(SolarIconsOutline.altArrowRight, size: 20, color: AppColors.muted),
                             onTap: () async {
                               final success = await Navigator.of(context).push<bool>(
                                 MaterialPageRoute(
@@ -126,9 +128,9 @@ class _SecuritySettingsScreenState extends State<SecuritySettingsScreen> {
                           ),
                         ] else ...[
                           _SettingTile(
-                            leading: const _BadgeIcon(icon: Icons.lock_reset_rounded, color: Color(0xFF007AFF)),
+                            leading: const _BadgeIcon(icon: SolarIconsOutline.lockPassword, color: Color(0xFF007AFF)),
                             title: tr('change_pin'),
-                            trailing: const Icon(Icons.chevron_right_rounded, size: 20, color: AppColors.muted),
+                            trailing: const Icon(SolarIconsOutline.altArrowRight, size: 20, color: AppColors.muted),
                             onTap: () async {
                               final success = await Navigator.of(context).push<bool>(
                                 MaterialPageRoute(
@@ -141,10 +143,10 @@ class _SecuritySettingsScreenState extends State<SecuritySettingsScreen> {
                             },
                           ),
                           _SettingTile(
-                            leading: const _BadgeIcon(icon: Icons.lock_open_rounded, color: Color(0xFFFF3B30)),
+                            leading: const _BadgeIcon(icon: SolarIconsBold.lockUnlocked, color: Color(0xFFFF3B30)),
                             title: tr('disable_pin'),
                             titleColor: AppColors.red,
-                            trailing: const Icon(Icons.chevron_right_rounded, size: 20, color: AppColors.muted),
+                            trailing: const Icon(SolarIconsOutline.altArrowRight, size: 20, color: AppColors.muted),
                             onTap: () async {
                               final success = await Navigator.of(context).push<bool>(
                                 MaterialPageRoute(
@@ -167,7 +169,7 @@ class _SecuritySettingsScreenState extends State<SecuritySettingsScreen> {
                         headerTitle: tr('biometrics_header'),
                         children: [
                           _SettingTile(
-                            leading: const _BadgeIcon(icon: Icons.fingerprint_rounded, color: Color(0xFF5856D6)),
+                            leading: const _BadgeIcon(icon: PhosphorIconsRegular.fingerprint, color: Color(0xFF5856D6)),
                             title: tr('face_id_fingerprint'),
                             subtitle: tr('fast_secure_login'),
                             trailing: Switch.adaptive(

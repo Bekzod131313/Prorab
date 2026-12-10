@@ -1,3 +1,4 @@
+import 'package:solar_icons/solar_icons.dart';
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
 
@@ -72,7 +73,7 @@ class AppCachedImage extends StatelessWidget {
       height: height,
       color: AppColors.border,
       child: const Icon(
-        Icons.broken_image_outlined,
+        SolarIconsOutline.galleryRemove,
         color: AppColors.muted,
       ),
     );

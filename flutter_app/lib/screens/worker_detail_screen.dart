@@ -1,3 +1,5 @@
+import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:solar_icons/solar_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
@@ -159,7 +161,7 @@ class _WorkerDetailScreenState extends State<WorkerDetailScreen> {
               ..._worker.obsList.map((op) => ListTile(
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                 title: Text(op.obNomi, style: const TextStyle(fontWeight: FontWeight.w700)),
-                trailing: const Icon(Icons.chevron_right_rounded),
+                trailing: const Icon(SolarIconsOutline.altArrowRight),
                 onTap: () => Navigator.of(ctx).pop(op),
               )),
             ],
@@ -319,14 +321,14 @@ class _WorkerDetailScreenState extends State<WorkerDetailScreen> {
                   decoration: InputDecoration(
                       hintText: selectedCurrencyCode == 'UZS' ? "${tr('amount')} (${tr('currency_uzs')})" : "${tr('amount')} (\$)",
                       prefixIcon:
-                          const Icon(Icons.payments_outlined, size: 18)),
+                          const Icon(SolarIconsOutline.wadOfMoney, size: 18)),
                 ),
                 const SizedBox(height: 12),
                 TextField(
                   controller: noteCtrl,
                   decoration: InputDecoration(
                       hintText: tr('comment_hint'),
-                      prefixIcon: const Icon(Icons.description_outlined, size: 18)),
+                      prefixIcon: const Icon(SolarIconsOutline.fileText, size: 18)),
                 ),
                 const SizedBox(height: 16),
                 Text(tr('date'),
@@ -361,7 +363,7 @@ class _WorkerDetailScreenState extends State<WorkerDetailScreen> {
                         Text(_dateFmt.format(selectedDate),
                             style: const TextStyle(
                                 fontWeight: FontWeight.w600, fontSize: 14)),
-                        const Icon(Icons.calendar_month_outlined,
+                        const Icon(SolarIconsOutline.calendar,
                             size: 18, color: AppColors.muted),
                       ],
                     ),
@@ -457,7 +459,7 @@ class _WorkerDetailScreenState extends State<WorkerDetailScreen> {
           backgroundColor: Colors.transparent,
           elevation: 0,
           leading: IconButton(
-            icon: const Icon(Icons.close, color: Colors.white, size: 28),
+            icon: const Icon(PhosphorIconsRegular.x, color: Colors.white, size: 28),
             onPressed: () => Navigator.of(ctx).pop(),
           ),
         ),
@@ -521,7 +523,7 @@ class _WorkerDetailScreenState extends State<WorkerDetailScreen> {
                         decoration: BoxDecoration(
                             color: Colors.white.withOpacity(0.2),
                             shape: BoxShape.circle),
-                        child: const Icon(Icons.payments_outlined,
+                        child: const Icon(SolarIconsOutline.wadOfMoney,
                             size: 15, color: Colors.white),
                       ),
                       const SizedBox(width: 6),
@@ -566,7 +568,7 @@ class _WorkerDetailScreenState extends State<WorkerDetailScreen> {
                         decoration: BoxDecoration(
                             color: Colors.white.withOpacity(0.2),
                             shape: BoxShape.circle),
-                        child: const Icon(Icons.edit_note_rounded,
+                        child: const Icon(SolarIconsOutline.penNewSquare,
                             size: 17, color: Colors.white),
                       ),
                       const SizedBox(width: 6),
@@ -682,7 +684,7 @@ class _WorkerDetailScreenState extends State<WorkerDetailScreen> {
                                               fontSize: 12,
                                               color: AppColors.text2)),
                                       const SizedBox(width: 4),
-                                      const Icon(Icons.phone_outlined,
+                                      const Icon(SolarIconsOutline.phoneRounded,
                                           size: 14, color: AppColors.muted),
                                     ],
                                   ),
@@ -742,7 +744,7 @@ class _WorkerDetailScreenState extends State<WorkerDetailScreen> {
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              const Icon(Icons.person_outline_rounded, size: 18, color: AppColors.accent),
+                              const Icon(SolarIconsOutline.user, size: 18, color: AppColors.accent),
                               const SizedBox(width: 8),
                               Text(
                                 tr('view_profile'),
@@ -753,7 +755,7 @@ class _WorkerDetailScreenState extends State<WorkerDetailScreen> {
                                 ),
                               ),
                               const Spacer(),
-                              const Icon(Icons.chevron_right_rounded, size: 18, color: AppColors.accent),
+                              const Icon(SolarIconsOutline.altArrowRight, size: 18, color: AppColors.accent),
                             ],
                           ),
                         ),
@@ -859,8 +861,8 @@ class _WorkerDetailScreenState extends State<WorkerDetailScreen> {
                         final tx = _payments[i];
                         final isWage = tx.tur == 'ishhaqi';
                         final icon = isWage
-                            ? Icons.arrow_upward_rounded
-                            : Icons.arrow_downward_rounded;
+                            ? SolarIconsOutline.arrowUp
+                            : SolarIconsOutline.arrowDown;
                         final color = isWage
                             ? const Color(0xFF16A34A)
                             : const Color(0xFFDC2626);

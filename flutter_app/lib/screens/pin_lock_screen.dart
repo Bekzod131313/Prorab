@@ -1,3 +1,4 @@
+import 'package:solar_icons/solar_icons.dart';
 import 'package:flutter/material.dart';
 
 import '../main.dart';
@@ -97,7 +98,7 @@ class _PinLockScreenState extends State<PinLockScreen> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   const Icon(
-                    Icons.face_retouching_natural_rounded,
+                    SolarIconsOutline.userCircle,
                     size: 64,
                     color: AppColors.muted,
                   ),
@@ -265,12 +266,12 @@ class _PinLockScreenState extends State<PinLockScreen> {
                   child: isSpecial
                       ? (content == 'bio'
                           ? const Icon(
-                              Icons.face_retouching_natural_rounded,
+                              SolarIconsOutline.userCircle,
                               size: 32,
                               color: AppColors.text,
                             )
                           : const Icon(
-                              Icons.arrow_back_rounded,
+                              SolarIconsOutline.arrowLeft,
                               size: 28,
                               color: AppColors.text,
                             ))

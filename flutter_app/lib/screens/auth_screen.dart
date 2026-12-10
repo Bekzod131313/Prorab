@@ -1,3 +1,5 @@
+import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:solar_icons/solar_icons.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -203,7 +205,7 @@ class _AuthScreenState extends State<AuthScreen> {
                               border: Border.all(color: AppColors.border),
                             ),
                             child: Icon(
-                              _otpSent ? Icons.arrow_back_rounded : Icons.close,
+                              _otpSent ? SolarIconsOutline.arrowLeft : PhosphorIconsRegular.x,
                               color: AppColors.text,
                               size: 20,
                             ),
